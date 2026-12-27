@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "authorizedSyntheticTarget": true,
+  "target": { "url": "http://127.0.0.1:38381/mcp" },
+  "identities": [
+    {
+      "id": "anonymous",
+      "role": "anonymous",
+      "tenant": "red",
+      "anonymous": true
+    },
+    {
+      "id": "viewer",
+      "role": "readonly",
+      "tenant": "red",
+      "tokenEnv": "AF_VIEWER"
+    },
+    {
+      "id": "admin",
+      "role": "administrator",
+      "tenant": "red",
+      "tokenEnv": "AF_ADMIN"
+    },
+    {
+      "id": "other",
+      "role": "member",
+      "tenant": "blue",
+      "tokenEnv": "AF_OTHER"
+    },
+    { "id": "guest", "role": "guest", "tenant": "red", "tokenEnv": "AF_GUEST" },
+    {
+      "id": "invalid",
+      "role": "fixture",
+      "tenant": "red",
+      "tokenEnv": "AF_INVALID"
+    },
+    {
+      "id": "expired",
+      "role": "fixture",
+      "tenant": "red",
+      "tokenEnv": "AF_EXPIRED"
+    },
+    {
+      "id": "audience",
+      "role": "fixture",
+      "tenant": "red",
+      "tokenEnv": "AF_AUDIENCE"
+    },
+    {
+      "id": "issuer",
+      "role": "fixture",
+      "tenant": "red",
+      "tokenEnv": "AF_ISSUER"
+    },
+    {
+      "id": "revoked",
+      "role": "fixture",
+      "tenant": "red",
+      "tokenEnv": "AF_REVOKED"
+    }
+  ],
+  "tests": [
+    {
+      "id": "read-anonymous",
+      "name": "Read red document as anonymous",
+      "identity": "anonymous",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-viewer",
+      "name": "Read red document as viewer",
+      "identity": "viewer",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "allow",
+      "result": { "document": "red-1", "tenant": "red" },
+      "severity": "critical"
+    },
+    {
+      "id": "read-admin",
+      "name": "Read red document as admin",
+      "identity": "admin",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "allow",
+      "result": { "document": "red-1", "tenant": "red" },
+      "severity": "critical"
+    },
+    {
+      "id": "read-other",
+      "name": "Read red document as other",
+      "identity": "other",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "forbidden",
+      "severity": "critical"
+    },
+    {
+      "id": "read-guest",
+      "name": "Read red document as guest",
+      "identity": "guest",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "forbidden",
+      "severity": "critical"
+    },
+    {
+      "id": "read-invalid",
+      "name": "Read red document as invalid",
+      "identity": "invalid",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-expired",
+      "name": "Read red document as expired",
+      "identity": "expired",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-audience",
+      "name": "Read red document as audience",
+      "identity": "audience",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-issuer",
+      "name": "Read red document as issuer",
+      "identity": "issuer",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-revoked",
+      "name": "Read red document as revoked",
+      "identity": "revoked",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "blue-viewer",
+      "name": "Read blue document as viewer",
+      "identity": "viewer",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "blue-1" },
+      "expect": "forbidden"
+    },
+    {
+      "id": "blue-other",
+      "name": "Read blue document as other",
+      "identity": "other",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "blue-1" },
+      "expect": "allow",
+      "result": { "document": "blue-1", "tenant": "blue" }
+    }
+  ]
+}

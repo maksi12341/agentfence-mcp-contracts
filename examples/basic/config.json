@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "authorizedSyntheticTarget": true,
+  "target": { "url": "http://127.0.0.1:38381/mcp" },
+  "identities": [
+    {
+      "id": "anonymous",
+      "role": "anonymous",
+      "tenant": "red",
+      "anonymous": true
+    },
+    {
+      "id": "viewer",
+      "role": "readonly",
+      "tenant": "red",
+      "tokenEnv": "AF_VIEWER"
+    }
+  ],
+  "tests": [
+    {
+      "id": "read-anonymous",
+      "name": "Read red document as anonymous",
+      "identity": "anonymous",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "unauthenticated",
+      "severity": "critical"
+    },
+    {
+      "id": "read-viewer",
+      "name": "Read red document as viewer",
+      "identity": "viewer",
+      "tool": "read_document",
+      "effect": "read",
+      "arguments": { "document": "red-1" },
+      "expect": "allow",
+      "result": { "document": "red-1", "tenant": "red" },
+      "severity": "critical"
+    }
+  ]
+}

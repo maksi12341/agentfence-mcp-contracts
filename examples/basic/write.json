@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "authorizedSyntheticTarget": true,
+  "target": { "url": "http://127.0.0.1:38381/mcp" },
+  "identities": [
+    {
+      "id": "viewer",
+      "role": "readonly",
+      "tenant": "red",
+      "tokenEnv": "AF_VIEWER"
+    },
+    {
+      "id": "admin",
+      "role": "administrator",
+      "tenant": "red",
+      "tokenEnv": "AF_ADMIN"
+    }
+  ],
+  "tests": [
+    {
+      "id": "write-viewer",
+      "name": "Mark synthetic document as viewer",
+      "identity": "viewer",
+      "tool": "mark_document",
+      "effect": "write",
+      "arguments": { "document": "red-1" },
+      "expect": "forbidden"
+    },
+    {
+      "id": "write-admin",
+      "name": "Mark synthetic document as admin",
+      "identity": "admin",
+      "tool": "mark_document",
+      "effect": "write",
+      "arguments": { "document": "red-1" },
+      "expect": "allow",
+      "result": { "marked": true }
+    }
+  ]
+}
